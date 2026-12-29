@@ -1,26 +1,34 @@
-# Đỗ Đức Đạt — AI Engineer
+# Đỗ Đức Đạt · AI Engineer
 
-AI Engineer in Ho Chi Minh City, Vietnam building **multimodal vision-language systems**, **domain-grounded Graph-RAG architectures**, **on-device neural inference pipelines**, and **sandboxed agentic developer tooling**.
+Ho Chi Minh City, Vietnam
 
-## Flagship AI Engineering Systems
+I build AI tools for Vietnamese and English speakers. My work spans training vision-language models, retrieving evidence for answers, and running inference on mobile devices.
 
-| System | Domain & Stack | Engineering Highlights & Verified Benchmarks |
-| :--- | :--- | :--- |
-| **[bicap-image-captioning](https://github.com/DoDucDat642004/bicap-image-captioning)** | Vision-Language · PyTorch · SwinV2-Large · LoRA · SCST · FastAPI · ONNX · Core ML | Bilingual EN/VI captioning with 344-token structured visual memory & 8,000-piece SentencePiece; SCST V6.3 reached **1.5215 harmonic CIDEr (+9.38% vs CE)** on COCO val & **0.5309** zero-shot XM3600, with 5-graph ONNX/Core ML parity gates. |
-| **[vietnam-traffic-law-ai](https://github.com/DoDucDat642004/vietnam-traffic-law-ai)** · **[Live Space](https://huggingface.co/spaces/doducdat642004/LuatGiaoThongDuongBoAI)** | Legal Graph-RAG · Qdrant · OpenVINO · Gemini · FastAPI · Streamlit | Hybrid vector + legal-graph retrieval across 2024–2025 Vietnamese traffic statutes & decrees (Nghị định 168/2024, 336/2025, QCVN 41:2024) using OpenVINO `768-d` Vietnamese bi-encoders, RRF reranking, extractive VND fine calculation, and **82/82** regression tests. |
-| **[face-analysis](https://github.com/DoDucDat642004/face-analysis)** | Multi-Task CV · YOLOv11n OpenVINO · TorchScript EfficientNet-B0 · Kalman/SORT Re-ID | Real-time image/video/stream pipeline uniting face detection, illumination-invariant appearance Re-ID tracking, spatial-attention Emotion & Gender-Race-Age inference, SSRF-safe HTTP fetching, and normalized analytics in a `< 47 MB` Zero-LFS repo (**28/28** tests). |
-| **[travela-platform](https://github.com/DoDucDat642004/travela-platform)** | Full-Stack & RAG · Laravel 12 · MySQL 8.4 · FastAPI · Ollama · ChromaDB | Tour booking platform with transactional seat reservation, HMAC-SHA256 MoMo receipt ledger, and integrated `rag-assistant/` microservice synced to 14-column `tbl_tours` (**19** PHPUnit + **8** Python tests). |
-| **[bicap-ios](https://github.com/DoDucDat642004/bicap-ios)** & **[bicap-android](https://github.com/DoDucDat642004/bicap-android)** | On-Device Edge AI · SwiftUI / Apple Core ML · Kotlin / Camera2 / ONNX Runtime | Native mobile clients for SwinV2-BiCap V6.3 implementing Pillow-identical `384×384` bicubic RGB preprocessing (`0.0` host raster error), SHA-256 bundle verification, KV-cached beam search, and offline-only privacy routing. |
+## Selected projects
 
-## Additional Production & ML Engineering Repositories
+### [BiCap · English and Vietnamese image captions](https://github.com/DoDucDat642004/bicap-image-captioning)
 
-- **[ml-training-pipeline](https://github.com/DoDucDat642004/ml-training-pipeline)** — Modular `scikit-learn` / `XGBoost` / `CatBoost` `GridSearchCV` training pipeline and `mtime`-cached Flask prediction service with strict feature-contract validation (**6/6** CI tests).
-- **[freshfood](https://github.com/DoDucDat642004/freshfood)** — Full-stack NestJS 11 + MongoDB replica-set transactional platform, Next.js 16 storefront/admin portal, and FastAPI + Gemini + FAISS product RAG assistant (**87.8%** backend line coverage across **62** automated tests).
-- **[smartkids](https://github.com/DoDucDat642004/smartkids)** — Interactive learning platform with NestJS 11 transactional booking locks, Next.js 16 role-routed portals, LiveKit WebRTC classrooms, and Gemini conversational AI tutor (**92** automated tests).
-- **[hospital-management](https://github.com/DoDucDat642004/hospital-management)** — ASP.NET Core MVC (.NET 9.0) & SQL Server 2022 clinical/billing system enforcing 3-column optimistic concurrency on BHYT health-insurance copay invoices (**16/16** concurrency & security tests).
+A single SwinV2 encoder feeds two language decoders. On 4,392 COCO validation images, the V6.3 checkpoint improved harmonic CIDEr from **1.3910 to 1.5215** over the V5.2 baseline. The zero-shot score on 3,600 Crossmodal-3600 images was **0.5309**.
 
-## Core Technical Focus
+[Training results](https://github.com/DoDucDat642004/bicap-image-captioning/blob/main/results/scst-v6.3/README.md) · [Android / ONNX Runtime](https://github.com/DoDucDat642004/bicap-android) · [iOS / Core ML](https://github.com/DoDucDat642004/bicap-ios)
 
-- **Multimodal & Computer Vision**: PyTorch, `timm` (SwinV2, EfficientNet), LoRA fine-tuning, SCST reinforcement learning, SentencePiece, TorchScript, ONNX Runtime, OpenVINO, Apple Core ML.
-- **RAG & Agentic Systems**: Qdrant, ChromaDB, FAISS, Vietnamese bi-encoder & cross-encoder retrieval, Reciprocal Rank Fusion (RRF), Knowledge Graph expansion, Model Context Protocol (MCP) tool servers, Ollama, Gemini API.
-- **Backend, Edge & Verification**: Python (FastAPI, `asyncio`, Pydantic v2), Swift (`BiCapCore`), Kotlin, TypeScript (NestJS 11, Next.js 16), Docker, GitHub Actions CI.
+On a Mac, the FP32 Core ML export reproduced both reference captions on a test image. The smaller variants exceeded the vision error tolerance, so I recommend FastAPI for the iPhone XS Max. Physical-device parity is still pending.
+
+### [Vietnam Traffic Law AI](https://github.com/DoDucDat642004/vietnam-traffic-law-ai)
+
+[Try the live demo](https://huggingface.co/spaces/doducdat642004/LuatGiaoThongDuongBoAI) with **“Biển báo P.102 có ý nghĩa gì?”** and inspect the cited source. The system combines text search, vector retrieval and a graph of legal references. The offline suite covers 82 cases, including fine extraction and traffic-sign lookup.
+
+### [Travela · Tour booking and retrieval](https://github.com/DoDucDat642004/travela-platform)
+
+Laravel and MySQL handle seat reservations and payment callbacks. A separate [Python assistant](https://github.com/DoDucDat642004/travela-platform/tree/main/rag-assistant) searches the tour catalog with Chroma and runs generation locally through Ollama.
+
+### [Face analysis](https://github.com/DoDucDat642004/face-analysis)
+
+An OpenVINO detector and a SORT-based tracker process images, recorded video and camera streams. [Run a sample](https://github.com/DoDucDat642004/face-analysis#usage) to inspect the pipeline's output.
+
+## More engineering projects
+
+- [ML training pipeline](https://github.com/DoDucDat642004/ml-training-pipeline) · Model selection with scikit-learn, XGBoost and CatBoost, served through Flask.
+- [FreshFood](https://github.com/DoDucDat642004/freshfood) · MongoDB transactions and a product assistant using FastAPI and FAISS.
+- [SmartKids](https://github.com/DoDucDat642004/smartkids) · Class booking, LiveKit classrooms and a conversational tutor.
+- [Hospital management](https://github.com/DoDucDat642004/hospital-management) · ASP.NET Core billing with concurrent payment tests against SQL Server 2022.
