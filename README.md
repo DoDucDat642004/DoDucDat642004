@@ -17,6 +17,8 @@ AI Engineer in Ho Chi Minh City, Vietnam building **multimodal vision-language s
 - **[ml-training-pipeline](https://github.com/DoDucDat642004/ml-training-pipeline)** — Modular `scikit-learn` / `XGBoost` / `CatBoost` `GridSearchCV` training pipeline and `mtime`-cached Flask prediction service with strict feature-contract validation (**6/6** CI tests).
 - **[freshfood](https://github.com/DoDucDat642004/freshfood)** — Full-stack NestJS 11 + MongoDB replica-set transactional platform, Next.js 16 storefront/admin portal, and FastAPI + Gemini + FAISS product RAG assistant (**87.8%** backend line coverage across **62** automated tests).
 - **[smartkids](https://github.com/DoDucDat642004/smartkids)** — Interactive learning platform with NestJS 11 transactional booking locks, Next.js 16 role-routed portals, LiveKit WebRTC classrooms, and Gemini conversational AI tutor (**92** automated tests).
+- **[travela-platform](https://github.com/DoDucDat642004/travela-platform)** — Laravel 12 + MySQL 8.4 tour booking platform with transactional seat reservation, HMAC-SHA256 MoMo receipt ledger, and shared 14-column `tbl_tours` catalog contract paired with `travela-rag-assistant` (**19** automated tests).
+- **[hospital-management](https://github.com/DoDucDat642004/hospital-management)** — ASP.NET Core MVC (.NET 9.0) & SQL Server 2022 clinical/billing system enforcing 3-column optimistic concurrency on BHYT health-insurance copay invoices (**16/16** concurrency & security tests).
 
 ## Core Technical Focus
 
