@@ -20,7 +20,9 @@ On a Mac, the FP32 Core ML export reproduced both reference captions on a test i
 
 ### [FreshFood · Organic grocery checkout and product retrieval](https://github.com/DoDucDat642004/freshfood)
 
-NestJS and MongoDB replica-set transactions handle stock deductions, coupons and idempotent payment webhooks alongside a Next.js storefront. A FastAPI assistant indexes the product catalog with FAISS and answers shopping queries through Gemini.
+A Next.js storefront uses a NestJS API and MongoDB transactions for inventory and checkout. The [FastAPI assistant](https://github.com/DoDucDat642004/freshfood/tree/main/chatbot) retrieves catalog entries with FAISS before asking Gemini to answer.
+
+What happens when a price changes? On restart, the assistant checks the catalog against its cached vectors. [Offline tests](https://github.com/DoDucDat642004/freshfood/blob/main/chatbot/test_catalog.py) verify that the new price replaces the old one and deleted products disappear from search.
 
 ### [Face analysis](https://github.com/DoDucDat642004/face-analysis)
 
