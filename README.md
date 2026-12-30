@@ -18,9 +18,9 @@ On a Mac, the FP32 Core ML export reproduced both reference captions on a test i
 
 [Try the live demo](https://huggingface.co/spaces/doducdat642004/LuatGiaoThongDuongBoAI) with **“Biển báo P.102 có ý nghĩa gì?”** and inspect the cited source. The system combines text search, vector retrieval and a graph of legal references. The offline suite covers 82 cases, including fine extraction and traffic-sign lookup.
 
-### [Travela · Tour booking and retrieval](https://github.com/DoDucDat642004/travela-platform)
+### [FreshFood · Organic grocery checkout and product retrieval](https://github.com/DoDucDat642004/freshfood)
 
-Laravel and MySQL handle seat reservations and payment callbacks. A separate [Python assistant](https://github.com/DoDucDat642004/travela-platform/tree/main/rag-assistant) searches the tour catalog with Chroma and runs generation locally through Ollama.
+NestJS and MongoDB replica-set transactions handle stock deductions, coupons and idempotent payment webhooks alongside a Next.js storefront. A FastAPI assistant indexes the product catalog with FAISS and answers shopping queries through Gemini.
 
 ### [Face analysis](https://github.com/DoDucDat642004/face-analysis)
 
@@ -29,6 +29,6 @@ An OpenVINO detector and a SORT-based tracker process images, recorded video and
 ## More engineering projects
 
 - [ML training pipeline](https://github.com/DoDucDat642004/ml-training-pipeline) · Model selection with scikit-learn, XGBoost and CatBoost, served through Flask.
-- [FreshFood](https://github.com/DoDucDat642004/freshfood) · MongoDB transactions and a product assistant using FastAPI and FAISS.
+- [Travela](https://github.com/DoDucDat642004/travela-platform) · Tour booking in Laravel and MySQL with a local Chroma and Ollama assistant.
 - [SmartKids](https://github.com/DoDucDat642004/smartkids) · Class booking, LiveKit classrooms and a conversational tutor.
 - [Hospital management](https://github.com/DoDucDat642004/hospital-management) · ASP.NET Core billing with concurrent payment tests against SQL Server 2022.
