@@ -16,7 +16,7 @@ On a Mac, the FP32 Core ML export reproduced both reference captions on a test i
 
 ### [Vietnam Traffic Law AI](https://github.com/DoDucDat642004/vietnam-traffic-law-ai)
 
-[Try the live demo](https://huggingface.co/spaces/doducdat642004/LuatGiaoThongDuongBoAI) with **“Biển báo P.102 có ý nghĩa gì?”** and inspect the cited source. The system combines text search, vector retrieval and a graph of legal references. The offline suite covers 82 cases, including fine extraction and traffic-sign lookup.
+[Try the live demo](https://huggingface.co/spaces/doducdat642004/LuatGiaoThongDuongBoAI) with **“Biển báo P.102 có ý nghĩa gì?”** and inspect the cited source. The system combines BM25 text search, Qdrant retrieval with a 768-dimensional OpenVINO `vietnamese-bi-encoder` and a graph of legal references. Across 683 traffic-law queries spanning five datasets, retrieval passed **683/683** (**86.15%** Recall@1 on the 556-query core ground-truth suite), backed by 84 offline regression tests covering fine extraction and traffic-sign lookup.
 
 ### [FreshFood · Organic grocery checkout and product retrieval](https://github.com/DoDucDat642004/freshfood)
 
